@@ -1,5 +1,10 @@
 FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
+# Prowi-wide dependency cooldown: never install a package version younger than 14 days
+# (npm 11.10+ reads the first; older npm ignores it).
+ENV npm_config_min_release_age=14 \
+    UV_EXCLUDE_NEWER="14 days"
+
 RUN mkdir -p /home/vscode/project
 WORKDIR /home/vscode/project
 
